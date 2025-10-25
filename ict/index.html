@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bag Pack Bazaar | stealth-masked-hacker-gaming-logo-for-gamers_10991543.png!bw700Student Stationery Store</title>
+<link rel="shortcut icon" href="c:\Users\LAKHA TRADERS\Desktop\ict\images.jpg" type="image/x-icon">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1.1rem;
+      color: #e0e7ff;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1e3a8a;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: .5rem;
+    }
+    .item-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .item {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+      background-color: #f9fafb;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .item img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+    .add-form {
+      margin-top: 2.5rem;
+    }
+    input, button {
+      padding: .6rem;
+      margin: .5rem 0;
+      width: 100%;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #1e3a8a;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #0f2676;
+    }
+    footer {
+      background-color: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎒 Bag Pack Bazaar</h1>
+    <p>Buy and Sell Stationery for Students</p>
+  </header>
+
+  <div class="container">
+    <h2>Available Stationery</h2>
+    <div id="itemList" class="item-list"></div>
+
+    <div class="add-form">
+      <h2>Admin Panel — Add New Item</h2>
+      <input type="text" id="itemName" placeholder="Item Name (e.g. Pencil Box)" />
+      <input type="text" id="itemPrice" placeholder="Price (e.g. 150 PKR)" />
+      <input type="text" id="itemImage" placeholder="Image URL (optional)" />
+      <button onclick="addItem()">Add Item</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Bag Pack Bazaar — Created by M.Hussain</p>
+  </footer>
+
+  <script>
+    let items = [];
+
+    function renderItems() {
+      const list = document.getElementById("itemList");
+      list.innerHTML = items.map(item => `
+        <div class="item">
+          <img src="${item.image || 'https://via.placeholder.com/120'}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p><strong>${item.price}</strong></p>
+          <button onclick="alert('Your Order Is Place')">Buy Now</button>
+        </div>
+      `).join('');
+    }
+
+    function addItem() {
+      const name = document.getElementById("itemName").value.trim();
+      const price = document.getElementById("itemPrice").value.trim();
+      const image = document.getElementById("itemImage").value.trim();
+
+      if (!name || !price) {
+        alert("Please enter item name and price!");
+        return;
+      }
+
+      items.push({ name, price, image });
+      renderItems();
+
+      document.getElementById("itemName").value = '';
+      document.getElementById("itemPrice").value = '';
+      document.getElementById("itemImage").value = '';
+    }
+
+    // Sample demo items
+    items = [
+      { name: "Pencil Box", price: "150 PKR", image: "download.jpg" },
+      { name: "School Bag", price: "1200 PKR", image: "download (1).jpg" },
+      { name: "Eraser", price: "30 PKR", image: "download (2).jpg" },
+      { name: "Sharpener", price: "50 PKR", image: "images.jpg" },
+      { name: "Color Pencils Set", price: "250 PKR", image: "images (1).jpg" }
+    ];
+
+  
+  renderItems();
+  </script>
+</body>
+</html>
